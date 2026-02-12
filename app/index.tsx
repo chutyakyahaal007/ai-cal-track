@@ -1,22 +1,68 @@
 import { useAuth, useUser } from "@clerk/clerk-expo";
-import { Redirect } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import React from "react";
 import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { db } from "@/config/firebase";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { doc, getDoc } from "firebase/firestore";
+import { Colors } from "../constants/Colors";
+
 export default function Index() {
   const { isSignedIn, signOut, isLoaded } = useAuth();
   const { user } = useUser();
+  const router = useRouter();
+  const [checkingOnboarding, setCheckingOnboarding] = React.useState(true);
 
-  if (!isLoaded) {
+  // Check onboarding status
+  React.useEffect(() => {
+    if (isSignedIn && user) {
+      const checkOnboarding = async () => {
+        try {
+          // 1. Check AsyncStorage first for speed - User Specific
+          const storageKey = `isOnboardingCompleted_${user.id}`;
+          const localStatus = await AsyncStorage.getItem(storageKey);
+
+          if (localStatus === 'true') {
+            setCheckingOnboarding(false);
+            return;
+          }
+
+          // 2. Check Firestore
+          const userDocRef = doc(db, "user", user.id);
+          const userDoc = await getDoc(userDocRef);
+
+          if (userDoc.exists() && userDoc.data().isOnboardingCompleted) {
+            // Update local storage for next time
+            await AsyncStorage.setItem(storageKey, 'true');
+            setCheckingOnboarding(false);
+          } else {
+            // Not completed, redirect
+            router.replace('/onboarding');
+          }
+        } catch (error) {
+          console.error("Error checking onboarding:", error);
+          setCheckingOnboarding(false); // Fallback to allow access or handle error
+        }
+      };
+      checkOnboarding();
+    } else if (!isSignedIn) {
+      setCheckingOnboarding(false);
+    }
+  }, [isSignedIn, user]);
+
+  if (!isLoaded || checkingOnboarding) {
     return (
       <SafeAreaView style={[styles.container, styles.center]}>
-        <ActivityIndicator size="large" color="#4F46E5" />
+        <ActivityIndicator size="large" color={Colors.primary} />
       </SafeAreaView>
     );
   }
 
-  if (!isSignedIn) {
+  if (isSignedIn) {
+    return <Redirect href="/(tabs)" />;
+  } else {
     return <Redirect href="/sign-in" />;
   }
 
@@ -49,7 +95,7 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8F9FA",
+    backgroundColor: Colors.background,
   },
   center: {
     justifyContent: 'center',
@@ -70,20 +116,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#1A1A1A',
+    color: Colors.text,
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666666',
+    color: Colors.textSecondary,
     marginBottom: 40,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderRadius: 16,
     padding: 24,
     width: '100%',
-    shadowColor: "#000",
+    shadowColor: Colors.shadow,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -96,20 +142,20 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#1A1A1A',
+    color: Colors.text,
     marginBottom: 8,
   },
   cardText: {
-    color: '#666666',
+    color: Colors.textSecondary,
   },
   signOutButton: {
     paddingVertical: 12,
     paddingHorizontal: 24,
-    backgroundColor: '#FF3B30',
+    backgroundColor: Colors.error,
     borderRadius: 12,
   },
   signOutButtonText: {
-    color: '#FFFFFF',
+    color: Colors.white,
     fontWeight: '600',
   },
 });

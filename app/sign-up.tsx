@@ -127,7 +127,7 @@ export default function SignUpScreen() {
                             console.error("OAuth error", err);
                         }
                     }}>
-                        <AntDesign name="google" size={24} color="#DB4437" style={styles.googleIcon} />
+                        <AntDesign name="google" size={24} color={Colors.googleButton} style={styles.googleIcon} />
                         <Text style={styles.googleButtonText}>Sign up with Google</Text>
                     </TouchableOpacity>
 
@@ -145,7 +145,7 @@ export default function SignUpScreen() {
                                     autoCapitalize="none"
                                     value={emailAddress}
                                     placeholder="Enter your email"
-                                    placeholderTextColor="#A0A0A0"
+                                    placeholderTextColor={Colors.textPlaceholder}
                                     onChangeText={(email) => setEmailAddress(email)}
                                     style={styles.input}
                                 />
@@ -156,7 +156,7 @@ export default function SignUpScreen() {
                                 <TextInput
                                     value={password}
                                     placeholder="Create a password"
-                                    placeholderTextColor="#A0A0A0"
+                                    placeholderTextColor={Colors.textPlaceholder}
                                     secureTextEntry={true}
                                     onChangeText={(password) => setPassword(password)}
                                     style={styles.input}
@@ -169,7 +169,7 @@ export default function SignUpScreen() {
                                 disabled={isLoading}
                             >
                                 {isLoading ? (
-                                    <ActivityIndicator color="#FFFFFF" />
+                                    <ActivityIndicator color={Colors.white} />
                                 ) : (
                                     <Text style={styles.buttonText}>Sign Up</Text>
                                 )}
@@ -191,7 +191,7 @@ export default function SignUpScreen() {
                                 <TextInput
                                     value={code}
                                     placeholder="Enter code from email"
-                                    placeholderTextColor="#A0A0A0"
+                                    placeholderTextColor={Colors.textPlaceholder}
                                     onChangeText={(code) => setCode(code)}
                                     style={styles.input}
                                     keyboardType="number-pad"
@@ -204,7 +204,7 @@ export default function SignUpScreen() {
                                 disabled={isLoading}
                             >
                                 {isLoading ? (
-                                    <ActivityIndicator color="#FFFFFF" />
+                                    <ActivityIndicator color={Colors.white} />
                                 ) : (
                                     <Text style={styles.buttonText}>Verify Email</Text>
                                 )}
@@ -217,10 +217,14 @@ export default function SignUpScreen() {
     );
 }
 
+import { Colors } from "../constants/Colors";
+
+// ... (existing imports/code)
+
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F8F9FA',
+        backgroundColor: Colors.background,
     },
     scrollContent: {
         flexGrow: 1,
@@ -240,12 +244,12 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 28,
         fontWeight: 'bold',
-        color: '#1A1A1A',
+        color: Colors.text,
         marginBottom: 8,
     },
     subtitle: {
         fontSize: 16,
-        color: '#666666',
+        color: Colors.textSecondary,
         textAlign: 'center',
     },
     form: {
@@ -257,19 +261,19 @@ const styles = StyleSheet.create({
     label: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#1A1A1A',
+        color: Colors.text,
         marginBottom: 8,
         marginLeft: 4,
     },
     input: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
         borderRadius: 12,
         padding: 16,
         fontSize: 16,
-        color: '#1A1A1A',
+        color: Colors.text,
         borderWidth: 1,
-        borderColor: '#E1E1E1',
-        shadowColor: "#000",
+        borderColor: Colors.border,
+        shadowColor: Colors.shadow,
         shadowOffset: {
             width: 0,
             height: 2,
@@ -279,12 +283,12 @@ const styles = StyleSheet.create({
         elevation: 2,
     },
     button: {
-        backgroundColor: '#4F46E5',
+        backgroundColor: Colors.primary,
         borderRadius: 12,
         padding: 16,
         alignItems: 'center',
         marginTop: 10,
-        shadowColor: "#4F46E5",
+        shadowColor: Colors.primary,
         shadowOffset: {
             width: 0,
             height: 4,
@@ -294,7 +298,7 @@ const styles = StyleSheet.create({
         elevation: 8,
     },
     buttonText: {
-        color: '#FFFFFF',
+        color: Colors.white,
         fontSize: 16,
         fontWeight: 'bold',
     },
@@ -305,11 +309,11 @@ const styles = StyleSheet.create({
         gap: 8,
     },
     footerText: {
-        color: '#666666',
+        color: Colors.textSecondary,
         fontSize: 14,
     },
     linkText: {
-        color: '#4F46E5',
+        color: Colors.primary,
         fontSize: 14,
         fontWeight: 'bold',
     },
@@ -321,23 +325,23 @@ const styles = StyleSheet.create({
     dividerLine: {
         flex: 1,
         height: 1,
-        backgroundColor: '#E1E1E1',
+        backgroundColor: Colors.border,
     },
     dividerText: {
         marginHorizontal: 10,
-        color: '#666666',
+        color: Colors.textSecondary,
         fontSize: 14,
     },
     googleButton: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: Colors.white,
         borderRadius: 12,
         padding: 16,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: 1,
-        borderColor: '#E1E1E1',
-        shadowColor: "#000",
+        borderColor: Colors.border,
+        shadowColor: Colors.shadow,
         shadowOffset: {
             width: 0,
             height: 2,
@@ -348,7 +352,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     googleButtonText: {
-        color: '#1A1A1A',
+        color: Colors.text,
         fontSize: 16,
         fontWeight: 'bold',
     },
